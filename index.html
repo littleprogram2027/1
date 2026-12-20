@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 بوابة النشاطات العالمية</title>
+    <!-- خط عربي فخم وعصري من جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        /* خلفية الإضاءات المتحركة الفخمة (Aurora Orbs) */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.45;
+            animation: floatOrb 12s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: #6366f1;
+            top: -100px;
+            right: -100px;
+        }
+
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            background: #06b6d4;
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -4s;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: #ec4899;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -8s;
+            opacity: 0.25;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 50px) scale(1.15); }
+        }
+
+        /* شبكة نقاط خفيفة في الخلفية تعطي طابع تقني عالمي */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+            background-size: 32px 32px;
+            z-index: -1;
+        }
+
+        /* العنوان الرئيسي */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 18px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            border-radius: 50px;
+            color: #a5b4fc;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.3;
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, #38bdf8, #818cf8, #e879f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* شبكة الكروت */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+            width: 100%;
+            max-width: 1100px;
+            perspective: 1000px;
+        }
+
+        /* تصميم الكارت الزجاجي الفخم */
+        .card {
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-decoration: none;
+            color: var(--text-main);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), 
+                        border-color 0.35s ease, 
+                        box-shadow 0.35s ease;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        /* تأخير ظهور كل كارت لحركة احترافية */
+        .card:nth-child(1) { animation-delay: 0.1s; --accent: #10b981; --glow: rgba(16, 185, 129, 0.35); }
+        .card:nth-child(2) { animation-delay: 0.2s; --accent: #38bdf8; --glow: rgba(56, 189, 248, 0.35); }
+        .card:nth-child(3) { animation-delay: 0.3s; --accent: #f43f5e; --glow: rgba(244, 63, 94, 0.35); }
+        .card:nth-child(4) { animation-delay: 0.4s; --accent: #a855f7; --glow: rgba(168, 85, 247, 0.35); }
+        .card:nth-child(5) { animation-delay: 0.5s; --accent: #f59e0b; --glow: rgba(245, 158, 11, 0.35); }
+
+        /* لمعة تمر على الكارت عند الهوفر */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            transition: 0.6s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px -10px var(--glow), 0 0 20px var(--glow);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        /* صندوق الأيقونة */
+        .icon-box {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin-bottom: 20px;
+            transition: transform 0.35s ease, background 0.35s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .card:hover .icon-box {
+            transform: scale(1.15) rotate(6deg);
+            background: var(--accent);
+            box-shadow: 0 0 25px var(--glow);
+        }
+
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* زر السهم الصغير داخل الكارت */
+        .card-action {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-action {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* الأنيميشن */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            margin-top: 50px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية تفاعلية مضيئة -->
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="badge">✨ بوابة الإبداع والتعلم</div>
+        <h1>مرحباً بكم في <span>موقع النشاطات</span></h1>
+        <p class="subtitle">اختر النشاط الذي تريد استكشافه وابدأ الرحلة 🚀</p>
+    </header>
+
+    <!-- شبكة الكروت -->
+    <main class="cards-grid">
+
+        <!-- أول موقع -->
+        <a href="index1.html" target="_blank" class="card">
+            <div class="icon-box">🌐</div>
+            <h2 class="card-title">فتح أول موقع</h2>
+            <p class="card-desc">استكشف المشروع الأول بتفاصيله وتصميمه المميز</p>
+            <div class="card-action">دخول الآن ←</div>
+        </a>
+
+        <!-- نشاط العلوم -->
+        <a href="index2.html" target="_blank" class="card">
+            <div class="icon-box">🔬</div>
+            <h2 class="card-title">نشاط العلوم</h2>
+            <p class="card-desc">رحلة شيّقة في عالم التجارب والاكتشافات العلمية</p>
+            <div class="card-action">دخول الآن ←</div>
+        </a>
+
+        <!-- نشاط الحج -->
+        <a href="index3.html" target="_blank" class="card">
+            <div class="icon-box">🕋</div>
+            <h2 class="card-title">نشاط الحج ❤️❤️</h2>
+            <p class="card-desc">معلومات وقيم روحانية مميزة عن مناسك الحج</p>
+            <div class="card-action">دخول الآن ←</div>
+        </a>
+
+        <!-- نشاط الانجليزي -->
+        <a href="index4.html" target="_blank" class="card">
+            <div class="icon-box">📚</div>
+            <h2 class="card-title">نشاط الإنجليزي</h2>
+            <p class="card-desc">محتوى تفاعلي وممتع لتطوير اللغة الإنجليزية</p>
+            <div class="card-action">دخول الآن ←</div>
+        </a>
+
+        <!-- نشاط العربي -->
+        <a href="https://yoyokafafy-dev.github.io/6/" target="_blank" class="card">
+            <div class="icon-box">✍️</div>
+            <h2 class="card-title">نشاط العربي</h2>
+            <p class="card-desc">جمال لغة الضاد في تجربة تفاعلية مميزة</p>
+            <div class="card-action">دخول الآن ←</div>
+        </a>
+
+    </main>
+
+    <footer>
+        تم التصميم بكل حب وإتقان ✨ 2026
+    </footer>
+
+</body>
+</html>
+
+
+
+

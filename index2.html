@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔬 مختبر العلوم التفاعلي 6/4ب</title>
+    <!-- خط Cairo العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #060b14;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --primary: #10b981;
+            --primary-glow: rgba(16, 185, 129, 0.4);
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.4);
+            --warning: #f59e0b;
+            --danger: #f43f5e;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            touch-action: manipulation;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 25px 15px 60px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفية الإضاءات والشبكة التقنية */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -2;
+        }
+
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            opacity: 0.35;
+            animation: floatOrb 14s infinite alternate ease-in-out;
+        }
+
+        .orb-1 { width: 420px; height: 420px; background: #10b981; top: -120px; right: -100px; }
+        .orb-2 { width: 380px; height: 380px; background: #0ea5e9; bottom: -100px; left: -100px; animation-delay: -5s; }
+        .orb-3 { width: 300px; height: 300px; background: #6366f1; top: 45%; left: 50%; transform: translate(-50%, -50%); opacity: 0.2; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, 45px) scale(1.12); }
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        /* الهيدر الزجاجي */
+        header {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 24px;
+            padding: 28px 20px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: fadeInDown 0.7s ease-out;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #6ee7b7;
+            padding: 5px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 0%, #38bdf8 50%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .team-names {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* شريط التقدم والإحصائيات */
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 14px 22px;
+            margin-bottom: 30px;
+            position: sticky;
+            top: 12px;
+            z-index: 50;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .progress-wrapper {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981, #38bdf8);
+            border-radius: 50px;
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 12px var(--primary-glow);
+        }
+
+        .stats-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .score-pill {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: #fcd34d;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .btn-reset {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-reset:hover {
+            background: rgba(244, 63, 94, 0.2);
+            border-color: var(--danger);
+            color: #fda4af;
+        }
+
+        /* الأقسام (الكروت الزجاجية) */
+        section {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 28px 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: border-color 0.3s ease;
+            animation: fadeInUp 0.7s ease-out backwards;
+        }
+
+        section:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        section h2 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #f1f5f9;
+        }
+
+        .instructions {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* الفيديوهات التعليمية */
+        .video-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .video-card {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            display: block;
+        }
+
+        /* منطقة اللعب */
+        .game-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            margin-top: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .game-area {
+                flex-direction: row;
+                justify-content: center;
+                align-items: flex-start;
+                gap: 40px;
+            }
+        }
+
+        .parts-pool {
+            background: rgba(15, 23, 42, 0.55);
+            padding: 20px;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 300px;
+            min-height: 170px;
+            border: 2px dashed rgba(56, 189, 248, 0.4);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-content: flex-start;
+        }
+
+        .parts-pool h4 {
+            width: 100%;
+            margin-bottom: 10px;
+            color: #7dd3fc;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .draggable-part {
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 12px;
+            cursor: grab;
+            font-weight: 800;
+            font-size: 0.92rem;
+            user-select: none;
+            box-shadow: 0 6px 15px rgba(234, 88, 12, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .draggable-part:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.5);
+        }
+
+        .draggable-part.selected {
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.7);
+            transform: scale(1.08);
+            border-color: #fff;
+        }
+
+        .draggable-part.placed {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            cursor: default;
+            margin: 0;
+        }
+
+        /* منطقة الإسقاط (الصورة) */
+        .drop-zone {
+            position: relative;
+            width: 100%;
+            max-width: 330px;
+            height: 370px;
+            background: #ffffff;
+            border: 3px solid rgba(56, 189, 248, 0.35);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .drop-zone img.base-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 8px;
+        }
+
+        .slot {
+            position: absolute;
+            border: 2px dashed rgba(244, 63, 94, 0.85);
+            background: rgba(244, 63, 94, 0.14);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .slot:hover, .slot.drag-over {
+            background: rgba(56, 189, 248, 0.25);
+            border-color: #0284c7;
+            transform: scale(1.04);
+        }
+
+        .slot.filled {
+            border: 2px solid #10b981;
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        .success-msg {
+            color: #6ee7b7;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            display: none;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 12px 20px;
+            border-radius: 14px;
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* إشعارات Toast */
+        #toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(15, 23, 42, 0.95);
+            color: #fff;
+            padding: 12px 26px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        #toast.error {
+            border-color: var(--danger);
+            color: #fda4af;
+        }
+
+        #toast.success {
+            border-color: var(--primary);
+            color: #6ee7b7;
+        }
+
+        /* أنيميشن الكونفيتي */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -15px;
+            z-index: 999;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 20px;
+            opacity: 0.75;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="container">
+        <header>
+            <div class="badge">✨ مدرسة رياض خاصة • الصف السادس الابتدائي</div>
+            <h1>🔬 نشاط علوم إلكتروني 4/6</h1>
+            <div class="team-names">👨‍🎓 الطلاب: يوسف ياسر &nbsp;|&nbsp; مالك أمير &nbsp;|&nbsp; أحمد محمد شفيق</div>
+        </header>
+
+        <!-- شريط التقدم والنتيجة -->
+        <div class="stats-bar">
+            <div class="progress-wrapper">
+                <div class="progress-label">
+                    <span>نسبة الإنجاز</span>
+                    <span id="progress-text">0 / 3 أجهزة (0%)</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            <div class="stats-actions">
+                <div class="score-pill">⭐ <span id="score">0</span> / 9</div>
+                <button class="btn-reset" onclick="resetAll()">🔄 إعادة اللعب</button>
+            </div>
+        </div>
+
+        <!-- الفيديوهات التعليمية -->
+        <section>
+            <h2>🎬 الفيديوهات التعليمية لمنهج الصف السادس الابتدائي</h2>
+            <p class="instructions">شاهد الشرح الممتع قبل أن تبدأ تحدي تركيب أجهزة جسم الإنسان</p>
+            <div class="video-container">
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/kX4OSWOE0BQ" allowfullscreen></iframe>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/yckLITXoNGw" allowfullscreen></iframe>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/7KHwiCiKPRs" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- لعبة 1: الجهاز الهضمي -->
+        <section>
+            <h2>🧪 لعبة 1: تكوين الجهاز الهضمي</h2>
+            <p class="instructions">على اللابتوب: اسحب العضو وضعه في مكانه الصحيح.<br>على الهاتف: اضغط على العضو ثم اضغط على المربع المخصص له.</p>
+            <div class="game-area">
+                <div class="parts-pool" id="pool-1" onclick="clearSelection()">
+                    <h4>الأعضاء المتاحة:</h4>
+                    <div class="draggable-part" draggable="true" id="stomach" onclick="selectPart(event, 'stomach')">المعدة</div>
+                    <div class="draggable-part" draggable="true" id="liver" onclick="selectPart(event, 'liver')">الكبد</div>
+                    <div class="draggable-part" draggable="true" id="intestines" onclick="selectPart(event, 'intestines')">الأمعاء</div>
+                </div>
+                <div class="drop-zone">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Digestive_system_diagram_ar.svg/800px-Digestive_system_diagram_ar.svg.png" class="base-img" alt="الجهاز الهضمي" onerror="this.src='https://cdn.pixabay.com/photo/2014/04/03/10/32/human-309888_960_720.png'">
+                    <div class="slot" id="slot-stomach" data-target="stomach" style="top: 45%; left: 42%; width: 75px; height: 50px;" onclick="placePart('slot-stomach', 'stomach')"></div>
+                    <div class="slot" id="slot-liver" data-target="liver" style="top: 37%; left: 32%; width: 80px; height: 50px;" onclick="placePart('slot-liver', 'liver')"></div>
+                    <div class="slot" id="slot-intestines" data-target="intestines" style="top: 60%; left: 32%; width: 110px; height: 95px;" onclick="placePart('slot-intestines', 'intestines')"></div>
+                </div>
+            </div>
+            <div class="success-msg" id="msg-1">أحسنت! تم إكمال الجهاز الهضمي بنجاح 🌟</div>
+        </section>
+
+        <!-- لعبة 2: الجهاز التنفسي -->
+        <section>
+            <h2>🫁 لعبة 2: تكوين الجهاز التنفسي</h2>
+            <p class="instructions">على اللابتوب: اسحب العضو وضعه في مكانه الصحيح.<br>على الهاتف: اضغط على العضو ثم اضغط على المربع المخصص له.</p>
+            <div class="game-area">
+                <div class="parts-pool" id="pool-2" onclick="clearSelection()">
+                    <h4>الأعضاء المتاحة:</h4>
+                    <div class="draggable-part" draggable="true" id="trachea" onclick="selectPart(event, 'trachea')">القصبة الهوائية</div>
+                    <div class="draggable-part" draggable="true" id="lung-r" onclick="selectPart(event, 'lung-r')">الرئة اليمنى</div>
+                    <div class="draggable-part" draggable="true" id="lung-l" onclick="selectPart(event, 'lung-l')">الرئة اليسرى</div>
+                </div>
+                <div class="drop-zone">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Respiratory_system_complete_en.svg/800px-Respiratory_system_complete_en.svg.png" class="base-img" alt="الجهاز التنفسي" onerror="this.src='https://cdn.pixabay.com/photo/2014/04/03/10/32/human-309888_960_720.png'">
+                    <div class="slot" id="slot-trachea" data-target="trachea" style="top: 35%; left: 43%; width: 45px; height: 70px;" onclick="placePart('slot-trachea', 'trachea')"></div>
+                    <div class="slot" id="slot-lung-r" data-target="lung-r" style="top: 50%; left: 22%; width: 90px; height: 110px;" onclick="placePart('slot-lung-r', 'lung-r')"></div>
+                    <div class="slot" id="slot-lung-l" data-target="lung-l" style="top: 50%; left: 52%; width: 90px; height: 110px;" onclick="placePart('slot-lung-l', 'lung-l')"></div>
+                </div>
+            </div>
+            <div class="success-msg" id="msg-2">أحسنت! تم إكمال الجهاز التنفسي بنجاح 🌟</div>
+        </section>
+
+        <!-- لعبة 3: الجهاز البولي -->
+        <section>
+            <h2>💧 لعبة 3: تكوين الجهاز البولي</h2>
+            <p class="instructions">على اللابتوب: اسحب العضو وضعه في مكانه الصحيح.<br>على الهاتف: اضغط على العضو ثم اضغط على المربع المخصص له.</p>
+            <div class="game-area">
+                <div class="parts-pool" id="pool-3" onclick="clearSelection()">
+                    <h4>الأعضاء المتاحة:</h4>
+                    <div class="draggable-part" draggable="true" id="kidney-r" onclick="selectPart(event, 'kidney-r')">الكلية اليمنى</div>
+                    <div class="draggable-part" draggable="true" id="kidney-l" onclick="selectPart(event, 'kidney-l')">الكلية اليسرى</div>
+                    <div class="draggable-part" draggable="true" id="bladder" onclick="selectPart(event, 'bladder')">المثانة</div>
+                </div>
+                <div class="drop-zone">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Urinary_system.svg/800px-Urinary_system.svg.png" class="base-img" alt="الجهاز البولي" onerror="this.src='https://cdn.pixabay.com/photo/2014/04/03/10/32/human-309888_960_720.png'">
+                    <div class="slot" id="slot-kidney-r" data-target="kidney-r" style="top: 25%; left: 26%; width: 75px; height: 70px;" onclick="placePart('slot-kidney-r', 'kidney-r')"></div>
+                    <div class="slot" id="slot-kidney-l" data-target="kidney-l" style="top: 25%; left: 55%; width: 75px; height: 70px;" onclick="placePart('slot-kidney-l', 'kidney-l')"></div>
+                    <div class="slot" id="slot-bladder" data-target="bladder" style="top: 75%; left: 40%; width: 65px; height: 50px;" onclick="placePart('slot-bladder', 'bladder')"></div>
+                </div>
+            </div>
+            <div class="success-msg" id="msg-3">أحسنت! تم إكمال الجهاز البولي بنجاح 🌟</div>
+        </section>
+
+        <footer>
+            تم التصميم بكل إتقان لطلاب مدرسة رياض خاصة ✨ 2026
+        </footer>
+    </div>
+
+    <div id="toast"></div>
+
+    <script>
+        let selectedPartId = null;
+        let toastTimer = null;
+        let celebrated = false;
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `show ${type}`;
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.className = '';
+            }, 2400);
+        }
+
+        function selectPart(event, id) {
+            event.stopPropagation();
+            const el = document.getElementById(id);
+            if (el.classList.contains('placed')) return;
+
+            document.querySelectorAll('.draggable-part').forEach(p => p.classList.remove('selected'));
+            selectedPartId = id;
+            el.classList.add('selected');
+        }
+
+        function clearSelection() {
+            selectedPartId = null;
+            document.querySelectorAll('.draggable-part').forEach(el => el.classList.remove('selected'));
+        }
+
+        function attachPartToSlot(slot, part) {
+            slot.appendChild(part);
+            slot.classList.add('filled');
+            part.classList.remove('selected');
+            part.classList.add('placed');
+            part.setAttribute('draggable', 'false');
+            selectedPartId = null;
+            showToast('برافو! إجابة صحيحة 🎉', 'success');
+            checkCompletion();
+        }
+
+        function placePart(slotId, expectedId) {
+            if (!selectedPartId) return;
+            const slot = document.getElementById(slotId);
+            if (slot.children.length > 0) return;
+
+            if (selectedPartId === expectedId) {
+                const part = document.getElementById(selectedPartId);
+                attachPartToSlot(slot, part);
+            } else {
+                showToast('مكان غير صحيح! حاول مرة أخرى ❌', 'error');
+            }
+        }
+
+        document.querySelectorAll('.draggable-part').forEach(item => {
+            item.addEventListener('dragstart', e => {
+                if (item.classList.contains('placed')) {
+                    e.preventDefault();
+                    return;
+                }
+                e.dataTransfer.setData('text/plain', e.target.id);
+            });
+        });
+
+        document.querySelectorAll('.slot').forEach(slot => {
+            slot.addEventListener('dragover', e => {
+                e.preventDefault();
+                if (slot.children.length === 0) slot.classList.add('drag-over');
+            });
+            slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+            slot.addEventListener('drop', e => {
+                e.preventDefault();
+                slot.classList.remove('drag-over');
+                if (slot.children.length > 0) return;
+
+                const id = e.dataTransfer.getData('text/plain');
+                const targetId = slot.dataset.target;
+
+                if (id === targetId) {
+                    const part = document.getElementById(id);
+                    attachPartToSlot(slot, part);
+                } else {
+                    showToast('مكان غير صحيح! حاول مرة أخرى ❌', 'error');
+                }
+            });
+        });
+
+        function checkCompletion() {
+            const totalPlaced = document.querySelectorAll('.draggable-part.placed').length;
+            document.getElementById('score').textContent = totalPlaced;
+
+            let completedGames = 0;
+
+            const g1 = ['slot-stomach', 'slot-liver', 'slot-intestines'].every(id => document.getElementById(id).children.length > 0);
+            if (g1) {
+                document.getElementById('msg-1').style.display = 'block';
+                completedGames++;
+            }
+
+            const g2 = ['slot-trachea', 'slot-lung-r', 'slot-lung-l'].every(id => document.getElementById(id).children.length > 0);
+            if (g2) {
+                document.getElementById('msg-2').style.display = 'block';
+                completedGames++;
+            }
+
+            const g3 = ['slot-kidney-r', 'slot-kidney-l', 'slot-bladder'].every(id => document.getElementById(id).children.length > 0);
+            if (g3) {
+                document.getElementById('msg-3').style.display = 'block';
+                completedGames++;
+            }
+
+            const percent = Math.round((completedGames / 3) * 100);
+            document.getElementById('progress-fill').style.width = `${percent}%`;
+            document.getElementById('progress-text').textContent = `${completedGames} / 3 أجهزة (${percent}%)`;
+
+            if (completedGames === 3 && !celebrated) {
+                celebrated = true;
+                launchConfetti();
+                showToast('🏆 بطل! أكملت كل أجهزة الجسم بنجاح!', 'success');
+            }
+        }
+
+        function launchConfetti() {
+            const colors = ['#10b981', '#38bdf8', '#f59e0b', '#ec4899', '#a855f7'];
+            for (let i = 0; i < 65; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 4200);
+            }
+        }
+
+        function resetAll() {
+            celebrated = false;
+            const map = {
+                'pool-1': ['stomach', 'liver', 'intestines'],
+                'pool-2': ['trachea', 'lung-r', 'lung-l'],
+                'pool-3': ['kidney-r', 'kidney-l', 'bladder']
+            };
+            Object.entries(map).forEach(([poolId, parts]) => {
+                const pool = document.getElementById(poolId);
+                parts.forEach(partId => {
+                    const part = document.getElementById(partId);
+                    part.classList.remove('placed', 'selected');
+                    part.setAttribute('draggable', 'true');
+                    pool.appendChild(part);
+                });
+            });
+            document.querySelectorAll('.slot').forEach(s => s.classList.remove('filled', 'drag-over'));
+            document.querySelectorAll('.success-msg').forEach(m => m.style.display = 'none');
+            checkCompletion();
+            showToast('تمت إعادة اللعبة بنجاح 🔄', 'success');
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
